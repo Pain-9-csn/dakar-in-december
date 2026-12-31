@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Écran de la salle | Dakar in December</title>
+<link rel="icon" href="/assets/icone.png">
+<link rel="stylesheet" href="/assets/base.css?v=__V__"><link rel="stylesheet" href="/assets/ecran.css?v=__V__">
+</head>
+<body>
+<div class="salle" aria-hidden="true"><div class="faisceau"></div><div class="rosier hg"></div><div class="rosier bd"></div></div>
+<div id="fonds" aria-hidden="true"></div>
+<main id="toile">
+  <section class="vue" id="v-code"><div class="qr-cadre"><div class="qr" id="c-qr"></div></div><p class="code dore" id="code"></p></section>
+  <section class="vue" id="v-accueil"><img class="ker" src="/assets/ker.webp?v=__V__" alt="Kër" width="520" height="520"><h1 class="plume dore">Dakar<br>in December</h1><p class="grand tard">Gala Night</p><img class="aiguille tard" src="/assets/aiguille.webp?v=__V__" alt="Aiguille" width="520" height="80"></section>
+  <section class="vue" id="v-bienvenue"><img class="ker" src="/assets/ker.webp?v=__V__" alt="Kër" width="520" height="520"><p class="grand tard">vous souhaite la</p><h2 class="plume dore">Bienvenue</h2><p class="grand tard">Très belle soirée à la Gala Night</p></section>
+  <section class="vue" id="v-attente"><h2 class="plume dore" id="t-titre">Les votes ouvrent dans</h2><div class="temps" id="t-temps"></div><p class="grand tard" id="t-quand"></p></section>
+  <section class="vue" id="v-reines"><h2 class="plume dore">Les Reines</h2><div class="rangee"></div></section>
+  <section class="vue" id="v-rois"><h2 class="plume dore">Les Rois</h2><div class="rangee"></div></section>
+  <section class="vue" id="v-portraits"></section>
+  <section class="vue" id="v-qr"><div class="gauche"><h2 class="plume dore">Votez pour votre<br>Reine et votre Roi</h2><p class="grand tard" id="q-consigne"></p><dl class="tard"><div><dt id="q-tl">Fin du vote dans</dt><dd id="q-temps"></dd></div><div><dt>Votants</dt><dd id="q-n"></dd></div></dl></div><div class="qr-cadre doux"><div class="qr"></div></div></section>
+  <section class="vue" id="v-direct"><div class="depot"><img class="ombre" src="/assets/urne-ombre.webp?v=__V__" alt="" width="700" height="700"><img class="urne" src="/assets/urne.webp?v=__V__" alt="" width="1200" height="1200"><div class="chute"></div></div><div class="compte-votes"><p class="enorme" id="d-n">0</p><p class="grand" id="d-mot">votes dans l'urne</p></div></section>
+  <section class="vue" id="v-fin"><div class="gauche"><h2 class="plume dore">Dernières minutes<br>pour voter</h2><p class="enorme" id="f-temps"></p></div><div class="qr-cadre doux"><div class="qr"></div></div></section>
+  <section class="vue" id="v-resultat"><canvas class="pluie" aria-hidden="true"></canvas><h2 class="plume dore" id="r-titre">Le Roi et la Reine du bal</h2><div class="sacre" id="r-duo"></div></section>
+  <section class="vue" id="v-mire"><i></i><i></i><i></i><i></i><p class="maison">Réglage de l'écran</p><p class="grand">Les quatre coins dorés doivent être entiers.</p><p class="petit" id="m-taille"></p></section>
+  <p id="compteur">Fin du vote dans<b></b></p>
+  <aside id="coin"><div class="qr"></div><p>Scannez<br>pour voter</p></aside>
+</main>
+<div id="scene" hidden><canvas id="tissu"></canvas><div id="suspens"><p class="plume dore" id="s-qui"></p><div id="s-n"></div></div></div>
+<div id="repere" hidden><p>Écran</p><b></b></div>
+<button id="plein" type="button">Plein écran</button>
+<p id="coupure" hidden>Connexion perdue. Reprise automatique.</p>
+<script src="/assets/qr.js?v=__V__"></script><script src="/assets/commun.js?v=__V__"></script><script src="/assets/regie.js?v=__V__"></script><script src="/assets/rideau.js?v=__V__"></script><script src="/assets/rideau-salle.js?v=__V__"></script><script src="/assets/ecran.js?v=__V__"></script>
+</body>
+</html>

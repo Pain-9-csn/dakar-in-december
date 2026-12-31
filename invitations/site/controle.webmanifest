@@ -1,0 +1,16 @@
+{
+  "name": "Kër · Contrôle",
+  "short_name": "Contrôle",
+  "description": "Scanner les laissez-passer à l'entrée de la Gala Night.",
+  "lang": "fr",
+  "start_url": "/controle",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0A08",
+  "theme_color": "#0B0A08",
+  "icons": [
+    { "src": "/assets/icons/controle-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/controle-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

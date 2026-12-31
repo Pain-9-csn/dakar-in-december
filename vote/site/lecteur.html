@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#5e0f14">
+<title>Tendances du vote | Dakar in December</title>
+<link rel="icon" href="/assets/icone.png"><link rel="apple-touch-icon" href="/assets/icone.png">
+<link rel="stylesheet" href="/assets/base.css?v=__V__"><link rel="stylesheet" href="/assets/panneau.css?v=__V__">
+</head>
+<body class="lecteur">
+<form id="porte" hidden><img src="/assets/ker.webp" alt="KËR"><h1>Tendances du vote</h1><p class="aide">Page réservée aux organisateurs.</p><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required><button class="or">Entrer</button><p class="err" id="porte-err" role="alert"></p></form>
+<div id="app" hidden>
+  <header><div class="tete"><p id="h-phase"></p><p id="h-gros"></p><p id="h-temps"></p><p id="h-essai" hidden>Version de test</p></div><div class="compte"><b id="h-n">0</b><span id="h-mot">votants</span></div></header>
+  <main>
+    <div class="bloc large" id="b-gagnants"><div class="groupe"><h2 id="g-titre">En tête pour le moment</h2><button id="b-voir" aria-pressed="true">Cacher</button></div>
+      <div id="s-voile" hidden>Tendances cachées. Touchez Afficher quand personne ne regarde votre écran.</div><div id="g-duo"></div>
+      <p class="aide">Résultat provisoire, à garder pour vous jusqu'à la révélation.</p></div>
+    <div class="bloc large" id="b-detail"><h2>Le classement complet</h2><p class="aide" id="s-dit"></p><div id="s-liste"></div></div>
+    <div class="bloc"><h2>Nouveaux votants par minute</h2><div id="s-rythme"></div></div>
+    <div class="bloc"><h2>Sur les écrans de la salle</h2><p class="direct" id="e-la"><b></b><span></span></p>
+      <h2>Qui a voté</h2><dl class="chiffres"><div><dt>Votants</dt><dd id="n-tous"></dd></div><div><dt>Votes scellés</dt><dd id="n-scelles"></dd></div><div><dt>Dans la salle</dt><dd id="n-salle"></dd></div><div><dt>Sur internet</dt><dd id="n-net"></dd></div></dl></div>
+    <p class="fin"><button class="lien-b" id="b-sortir">Se déconnecter</button></p>
+  </main>
+</div>
+<p id="mot" role="status" hidden></p>
+<script src="/assets/commun.js?v=__V__"></script><script src="/assets/regie.js?v=__V__"></script><script src="/assets/tendances.js?v=__V__"></script><script src="/assets/lecteur.js?v=__V__"></script>
+</body>
+</html>

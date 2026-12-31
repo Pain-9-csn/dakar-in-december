@@ -1,0 +1,15 @@
+{
+  "name": "Kër · Invitations",
+  "short_name": "Invitations",
+  "description": "Créer et envoyer les invitations de la Gala Night Dakar in December.",
+  "lang": "fr",
+  "start_url": "/envoi",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E9E1D1",
+  "theme_color": "#E9E1D1",
+  "icons": [
+    { "src": "/assets/icons/envoi-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/envoi-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

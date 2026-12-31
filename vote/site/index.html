@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8f1312">
+<title>Votez pour la Reine et le Roi du bal | Dakar in December</title>
+<meta name="description" content="Gala Night, 30 décembre, La Terrasse, Dakar. Choisissez votre Reine et votre Roi du bal.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Votez pour la Reine et le Roi du bal">
+<meta property="og:description" content="Dakar in December, Gala Night. Choisissez votre Reine et votre Roi.">
+<meta property="og:image" content="__ADRESSE__/assets/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icone.png">
+<link rel="apple-touch-icon" href="/assets/icone.png">
+<link rel="preload" href="/assets/titre.webp?v=4" as="image" type="image/webp">
+<link rel="preload" href="/assets/ker.webp?v=4" as="image" type="image/webp">
+<link rel="preload" href="/assets/pinyon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/base.css?v=__V__">
+<link rel="stylesheet" href="/assets/vote.css?v=7__V__">
+</head>
+<body class="velours haute">
+<main>
+  <div id="tissu" aria-hidden="true"><i><canvas></canvas></i><i><canvas></canvas></i><canvas id="rideau"></canvas></div>
+  <button id="son" type="button" aria-label="Musique" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l10-2V16"/><ellipse cx="6.500" cy="18" rx="2.500" ry="2"/><ellipse cx="16.500" cy="16" rx="2.500" ry="2"/><path class="barre" d="M3.500 3.500l17 17"/></svg></button>
+  <section class="scene" id="s-accueil" hidden>
+    <header><p class="maison">Kër</p><h1>Dakar in December</h1></header>
+    <div class="bas"><p class="quoi" id="a-titre">La Reine et le Roi du bal</p><p class="etat" id="a-etat" role="status"></p><button class="btn clair" id="a-ouvrir" type="button">Ouvrir les rideaux</button></div>
+  </section>
+
+  <section class="scene" id="s-attente" hidden>
+    <header><h2 class="plume" tabindex="-1">Dakar in December</h2><p>La Reine et le Roi du bal</p></header>
+    <div class="dos-cartes" id="w-cartes" aria-hidden="true"></div>
+    <div class="rebours"><p id="w-dit"></p><div id="w-temps" role="timer" hidden></div><p id="w-date"></p></div>
+  </section>
+
+  <section class="scene" id="s-choix" hidden>
+    <header><h2 id="c-titre" tabindex="-1"></h2><p id="c-sous"></p></header>
+    <div class="eventail" id="c-eventail" role="group" aria-labelledby="c-titre"></div>
+    <div class="commande">
+      <button class="fleche" id="c-prec" type="button" aria-label="Carte précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.500 5-7 7 7 7"/></svg></button>
+      <button class="btn" id="c-choisir" type="button"></button>
+      <button class="fleche" id="c-suiv" type="button" aria-label="Carte suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.500 5 7 7-7 7"/></svg></button>
+    </div>
+    <div class="paire"><button type="button" class="place" data-cat="reine"><span class="mini"></span><span class="txt"><b>Ma Reine</b><i></i></span></button><button type="button" class="place" data-cat="roi"><span class="mini"></span><span class="txt"><b>Mon Roi</b><i></i></span></button></div>
+  </section>
+
+  <section class="scene" id="s-sceller" hidden>
+    <header><h2 class="plume" id="e-titre" tabindex="-1">Ma Reine, mon Roi</h2><p id="e-sous">Une fois scellé, le vote ne change plus.</p></header>
+    <div class="estrade" id="e-estrade"><img class="podium" id="e-podium" src="/assets/socle.webp?v=6" alt="" width="1200" height="350"><div class="duo" id="e-duo"></div></div>
+    <div class="changer" id="e-changer"><button class="lien" type="button" data-cat="reine">Changer de Reine</button><button class="lien" type="button" data-cat="roi">Changer de Roi</button></div>
+    <div class="bas"><button class="btn" id="e-sceller" type="button">Sceller mon vote</button></div>
+    <div class="theatre" id="e-theatre" aria-hidden="true"><img class="urne" id="e-urne" alt="" width="1400" height="1400"><img class="urne" id="e-ombre" alt="" width="1400" height="1400"><div class="chute" id="e-chute"></div><img class="tampon" id="e-tampon" alt="" width="460" height="800"></div>
+  </section>
+
+  <section class="scene" id="s-fini" hidden>
+    <header><h2 class="plume" id="f-titre" tabindex="-1">Votre vote est scellé</h2><p id="f-sous">Le résultat sera révélé pendant la soirée.</p></header>
+    <div class="souvenir"><button type="button" id="f-voir" aria-label="Voir la carte en plein écran"><img id="f-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Votre carte J'ai voté, avec votre Reine et votre Roi" width="1080" height="1920"></button></div>
+    <div class="bas"><button class="btn" id="f-garder" type="button">Enregistrer ma carte</button><button class="lien" id="f-terminer" type="button">Terminer</button><p class="note" id="f-note" role="status"></p></div>
+  </section>
+
+  <section class="scene" id="s-merci" hidden>
+    <header><h2 class="plume" tabindex="-1">Merci</h2><p id="m-voix"></p><p class="suite">La Reine et le Roi du bal seront couronnés pendant la soirée. Leurs noms s'afficheront ici.</p></header>
+    <div class="bas"><button class="btn clair" id="m-prevenir" type="button" hidden>Me prévenir du résultat</button><p class="note" id="m-note" role="status" hidden></p><button class="btn clair" id="m-revoir" type="button">Revoir ma carte</button></div>
+  </section>
+
+  <section class="scene" id="s-sacre" hidden>
+    <canvas class="pluie" id="r-pluie" aria-hidden="true"></canvas>
+    <header><h2 class="plume" tabindex="-1">La Reine et le Roi<br>du bal</h2><p>Dakar in December, 30 décembre</p></header>
+    <div class="duo" id="r-duo"></div>
+    <div class="bas"></div>
+  </section>
+</main>
+<div class="annonce" id="annonce" role="status" hidden><div><b></b><p></p></div><button type="button" aria-label="Fermer le message">Fermer</button></div>
+<p class="avis" id="avis" role="status" hidden></p>
+<button id="plein" type="button" aria-label="Fermer le plein écran" hidden></button>
+<label id="tic" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+<div id="humain"></div>
+<noscript><p style="position:relative;padding:40px 24px;text-align:center">Activez JavaScript pour voter.</p></noscript>
+<script src="/assets/commun.js?v=7__V__"></script>
+<script src="/assets/rideau.js?v=__V__"></script>
+<script src="/assets/vote.js?v=8__V__"></script>
+</body>
+</html>

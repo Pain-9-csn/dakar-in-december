@@ -1,0 +1,5 @@
+# Privé
+.env
+donnees/
+node_modules/
+*.db*

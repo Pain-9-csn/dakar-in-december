@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0A08">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Contrôle des entrées · Dakar in December</title>
+<link rel="manifest" href="/controle.webmanifest">
+<link rel="icon" href="/assets/icons/controle-192.png">
+<link rel="apple-touch-icon" href="/assets/icons/controle-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contrôle">
+<style>
+@font-face{font-family:"Cinzel";src:url("/assets/fonts/Cinzel.ttf") format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("/assets/fonts/CormorantGaramond.ttf") format("truetype");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant";src:url("/assets/fonts/CormorantGaramond-Italic.ttf") format("truetype");font-weight:300 700;font-style:italic;font-display:swap}
+:root{--noir:#0B0A08;--ivoire:#EDE4CF;--iv2:rgba(237,228,207,.7);--iv3:rgba(237,228,207,.5);--champ:#F3DFA2;--or:#B8913F;
+  --ok:#1E7A4A;--deja:#C27A12;--non:#A12C2C;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--noir)}
+body{color:var(--ivoire);font-family:"Cormorant",Georgia,serif;font-size:18px;line-height:1.4;-webkit-font-smoothing:antialiased;overflow:hidden;
+  font-variant-numeric:lining-nums}
+.caps{font-family:"Cinzel",serif;text-transform:uppercase}
+[hidden]{display:none!important}
+
+/* Barre du haut */
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:max(12px,env(safe-area-inset-top)) 16px 12px;background:linear-gradient(180deg,rgba(11,10,8,.92),rgba(11,10,8,0))}
+.bar .t .k{font-size:10px;letter-spacing:.38em;color:var(--or)}
+.bar .t h1{font-weight:500;font-size:22px;line-height:1.1;margin-top:2px}
+.tally{display:grid;justify-items:end;gap:1px;padding:8px 16px 7px;border-radius:14px;background:rgba(237,228,207,.1);box-shadow:inset 0 0 0 1px rgba(237,228,207,.15)}
+.tally p{display:flex;align-items:baseline;gap:7px}
+.tally b{font-family:"Cinzel";font-size:26px;line-height:1.1;font-weight:500;color:var(--champ)}
+.tally span{font-size:17px}
+.tally small{font-size:15px;color:var(--iv2)}
+
+/* Caméra */
+.cam{position:fixed;inset:0;background:#000}
+.cam video{width:100%;height:100%;object-fit:cover}
+.aim{position:absolute;left:50%;top:46%;width:min(68vw,300px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;
+  box-shadow:0 0 0 100vmax rgba(0,0,0,.45);border-radius:14px}
+.aim i{position:absolute;width:34px;height:34px;border:3px solid var(--champ)}
+.aim i:nth-child(1){top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.aim i:nth-child(2){top:-2px;right:-2px;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.aim i:nth-child(3){bottom:-2px;left:-2px;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.aim i:nth-child(4){bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.aim .scan{position:absolute;left:8%;right:8%;height:2px;top:50%;background:linear-gradient(90deg,transparent,var(--champ),transparent);opacity:.8;animation:sweep 2.2s ease-in-out infinite}
+@keyframes sweep{0%,100%{transform:translateY(-110px)}50%{transform:translateY(110px)}}
+.cam-hint{position:absolute;left:0;right:0;top:calc(46% + min(34vw,150px) + 22px);text-align:center;font-size:19px;color:var(--ivoire);font-style:italic;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+
+/* Bas : actions */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:10px;justify-content:center;
+  padding:16px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,10,8,.95),rgba(11,10,8,0))}
+.round{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:84px;background:none;border:0;color:var(--ivoire);cursor:pointer;font:15px "Cormorant"}
+.round span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(237,228,207,.12);box-shadow:inset 0 0 0 1px rgba(237,228,207,.18)}
+.round[aria-pressed="true"] span{background:var(--champ);color:var(--noir)}
+.round svg{width:24px;height:24px}
+
+/* Écrans plein cadre */
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+.intro{background:radial-gradient(90% 60% at 50% 30%,#1e170d,transparent 70%),var(--noir)}
+.intro .k{font-size:11px;letter-spacing:.26em;color:var(--or)}
+.intro h2{font-weight:500;font-size:34px;line-height:1.1;margin-top:10px}
+.intro p{text-wrap:balance;color:var(--iv2);max-width:30ch;margin:12px auto 0}
+.intro p.sync{font-size:16px;font-style:italic;margin-top:14px}
+.intro form,.intro .actions{width:100%;max-width:360px;margin-top:26px}
+input{width:100%;min-height:54px;padding:0 16px;border-radius:8px;border:1px solid rgba(237,228,207,.25);background:rgba(237,228,207,.06);color:var(--ivoire);
+  font:500 20px "Cormorant";outline:none;text-align:center}
+input:focus{border-color:var(--champ)}
+input::placeholder{color:rgba(237,228,207,.4);font-style:italic}
+.err{color:#F0A0A0;font-size:16px;margin-top:10px;min-height:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:8px;border:0;cursor:pointer;margin-top:10px;
+  font-family:"Cinzel";font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--noir);background:var(--champ);transition:transform .15s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ivoire);box-shadow:inset 0 0 0 1px rgba(237,228,207,.3)}
+.btn:focus-visible,.round:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.shake{animation:shake .4s var(--ease)}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.bilan{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:360px;margin-top:24px}
+.bilan div{display:flex;flex-direction:column-reverse;padding:4px 6px}
+.bilan div+div{border-left:1px solid rgba(237,228,207,.16)}
+.bilan dt{font-size:17px;color:var(--iv2)}
+.bilan dd{font-family:"Cinzel";font-size:32px;line-height:1.15}
+.bilan .r dd{color:var(--champ)} .bilan .r dt{color:var(--ivoire)}
+.act .tally,.act #openList{display:none!important}
+
+/* Résultat du scan */
+.result{z-index:20;color:#fff;animation:rin .28s var(--ease)}
+@keyframes rin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.result.ok{background:var(--ok)} .result.deja{background:var(--deja)} .result.non{background:var(--non)}
+.result .ico{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);margin-bottom:20px}
+.result .ico svg{width:52px;height:52px}
+.result .state{font-family:"Cinzel";font-size:15px;letter-spacing:.3em;text-transform:uppercase;opacity:.9}
+.result .who{font-size:clamp(36px,11vw,54px);font-weight:600;line-height:1.05;margin-top:10px;max-width:14ch;overflow-wrap:anywhere}
+.result .detail{font-size:21px;margin-top:12px;opacity:.95;max-width:26ch}
+.result .reste{font-size:23px;font-weight:600;margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.4)}
+.result .next{position:absolute;left:24px;right:24px;bottom:max(24px,env(safe-area-inset-bottom));min-height:60px;border-radius:10px;border:0;cursor:pointer;
+  background:rgba(255,255,255,.95);color:#111;font-family:"Cinzel";font-size:14px;letter-spacing:.2em;text-transform:uppercase}
+.result .timer{position:absolute;left:0;bottom:0;height:5px;background:rgba(255,255,255,.7);animation:t 2.6s linear forwards}
+@keyframes t{from{width:100%}to{width:0}}
+
+/* Liste des entrées */
+.sheet{position:fixed;inset:0;z-index:15;background:var(--noir);display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 16px 0}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:4px 0 12px}
+.sheet-h h2{font-weight:500;font-size:26px}
+.x{width:48px;height:48px;border-radius:50%;border:0;background:rgba(237,228,207,.1);color:var(--ivoire);font-size:26px;cursor:pointer}
+.sheet input{text-align:left;min-height:50px;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;margin-bottom:10px;border-radius:10px;background:rgba(237,228,207,.07)}
+.tabs button{min-height:48px;border:0;border-radius:7px;background:none;color:var(--iv2);font:500 18px "Cormorant";font-variant-numeric:lining-nums;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--champ);color:var(--noir);font-weight:600}
+.tabs button:focus-visible,.x:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+.entries{list-style:none;overflow:auto;flex:1;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.entries li{display:flex;justify-content:space-between;gap:12px;padding:14px 8px;border-bottom:1px solid rgba(237,228,207,.1)}
+.entries .n{font-size:20px;min-width:0;overflow-wrap:anywhere}
+.entries .h.att{font-family:inherit;font-size:17px;color:var(--iv2);padding-top:2px}
+.entries .h{font-family:"Cinzel";font-size:14px;color:var(--champ);white-space:nowrap;padding-top:4px}
+.entries .empty{color:var(--iv3);font-style:italic;justify-content:center}
+.sheet .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 max(16px,env(safe-area-inset-bottom))}
+.sheet .tools .btn{margin:0;font-size:11.5px}
+</style>
+</head>
+<body>
+
+<!-- Téléphone pas encore activé -->
+<section class="screen intro" id="gate" hidden>
+  <p class="k caps">Kër · Gala Night</p>
+  <h2>Téléphone non autorisé</h2>
+  <p>Activez ce téléphone une seule fois avec le code d'activation remis par l'organisateur.</p>
+  <div class="actions" id="gateBtns">
+    <button class="btn" type="button" id="scanAct">Scanner le code d'activation</button>
+    <button class="btn ghost" type="button" id="pasteAct">Coller le lien d'activation</button>
+  </div>
+  <form class="actions" id="pasteForm" hidden>
+    <input id="actLink" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Lien d'activation" aria-label="Lien d'activation">
+    <p class="err" id="actErr" role="alert"></p>
+    <button class="btn" type="submit">Activer</button>
+  </form>
+</section>
+
+<!-- Mot de passe -->
+<section class="screen intro" id="lock" hidden>
+  <p class="k caps">Kër · Gala Night</p>
+  <h2>Contrôle des entrées</h2>
+  <p>Entrez le mot de passe de l'équipe.</p>
+  <form id="lockForm" novalidate>
+    <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Mot de passe" aria-label="Mot de passe">
+    <p class="err" id="passErr" role="alert"></p>
+    <button class="btn" type="submit" id="lockBtn">Déverrouiller</button>
+  </form>
+</section>
+
+<!-- Prêt -->
+<section class="screen intro" id="ready" hidden>
+  <p class="k caps">Mercredi 30 décembre</p>
+  <h2>Prêt pour l'accueil</h2>
+  <p id="readyText">Fonctionne sans réseau. Chaque QR code n'ouvre la porte qu'une seule fois.</p>
+  <dl class="bilan" id="bilan" hidden>
+    <div><dt>attendus</dt><dd id="bTotal">0</dd></div>
+    <div><dt>entrés</dt><dd id="bIn">0</dd></div>
+    <div class="r"><dt>restants</dt><dd id="bLeft">0</dd></div>
+  </dl>
+  <p class="sync" id="sync" role="status"></p>
+  <div class="actions">
+    <button class="btn" type="button" id="start">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></svg>
+      Ouvrir la caméra
+    </button>
+    <button class="btn ghost" type="button" id="openList2">Voir la liste</button>
+  </div>
+</section>
+
+<!-- Scan -->
+<div id="scanUI" hidden>
+  <div class="cam">
+    <video id="video" playsinline muted></video>
+    <div class="aim" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scan"></span></div>
+    <p class="cam-hint">Visez le QR code du laissez-passer</p>
+  </div>
+  <header class="bar">
+    <div class="t"><p class="k caps">Gala Night</p><h1>Accueil</h1></div>
+    <div class="tally" aria-live="polite"><p><b id="tally">0</b><span id="tallyLbl">entrés</span></p><small id="tallySub" hidden></small></div>
+  </header>
+  <nav class="dock">
+    <button class="round" type="button" id="torch" aria-pressed="false" hidden><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3h8l-1 6H9zM9 9l1 12h4l1-12"/></svg></span>Lampe</button>
+    <button class="round" type="button" id="openList"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>Liste</button>
+    <button class="round" type="button" id="stop"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>Pause</button>
+  </nav>
+</div>
+
+<!-- Résultat -->
+<section class="screen result" id="result" hidden role="alert">
+  <div class="ico" id="rIco"></div>
+  <p class="state" id="rState"></p>
+  <p class="who" id="rWho"></p>
+  <p class="detail" id="rDetail"></p>
+  <p class="reste" id="rLeft" hidden></p>
+  <button class="next" type="button" id="next">Scanner le suivant</button>
+  <span class="timer" id="rTimer" hidden></span>
+</section>
+
+<!-- Liste -->
+<section class="sheet" id="sheet" hidden>
+  <div class="sheet-h"><h2>Les invités</h2><button class="x" type="button" id="closeList" aria-label="Fermer">×</button></div>
+  <div class="tabs" id="tabs" role="group" aria-label="Filtrer la liste">
+    <button type="button" data-v="reste"></button>
+    <button type="button" data-v="in"></button>
+    <button type="button" data-v="tout"></button>
+  </div>
+  <input id="q" type="search" placeholder="Rechercher un nom" aria-label="Rechercher un nom">
+  <ul class="entries" id="entries"></ul>
+  <div class="tools">
+    <button class="btn ghost" type="button" id="export">Exporter</button>
+    <button class="btn ghost" type="button" id="lockAgain">Verrouiller</button>
+  </div>
+</section>
+
+<script src="/assets/loader.js"></script>
+<script src="/assets/did.js"></script>
+<script src="/assets/scan.js"></script>
+<script>
+(async () => {
+  const $ = (s) => document.querySelector(s);
+  const USED = "did26-entrees";
+  let unlocked = false;                     // le contrôle ne garde aucun secret : il vérifie avec la clé publique
+  let used = DID.store.get(USED, {});
+  let pass = null;                          // droit de lire la liste des cartes, en mémoire seulement
+
+  /* Les scans d'essai ne comptent pas : ceux d'avant cette version, puis, le jour du gala, tous ceux des jours d'avant.
+     Ils sont mis de côté sur ce téléphone, pas perdus. */
+  const ESSAIS_AVANT = 1798155524581, GALA = Date.UTC(2026, 11, 30);
+  function sansEssais(){
+    const lim = Date.now() >= GALA ? GALA : ESSAIS_AVANT;
+    const old = Object.entries(used).filter(([, v]) => v.t < lim);
+    if (!old.length) return;
+    DID.store.set("did26-essais-scannes", { ...DID.store.get("did26-essais-scannes", {}), ...Object.fromEntries(old) });
+    old.forEach(([id]) => delete used[id]);
+    DID.store.set(USED, used);
+  }
+  sansEssais();
+
+  /* Toutes les cartes envoyées (sans les annulées), plus celles déjà entrées */
+  function guests(){
+    const all = new Map();
+    DID.cartes.all().forEach((c) => { if (!DID.annulees.has(c.id)) all.set(c.id, { id: c.id, name: c.name, t: 0 }); });
+    Object.entries(used).forEach(([id, v]) => all.set(id, { id, name: (all.get(id) || v).name, t: v.t }));
+    return [...all.values()];
+  }
+  function counts(){
+    const g = guests(), inn = g.filter((e) => e.t).length;
+    return { known: !!DID.cartes.syncedAt(), total: g.length, in: inn, left: g.length - inn };
+  }
+  let cam = null, busy = false, timer = null, lastRaw = "", lastAt = 0, mode = "invites";
+
+  const first = !sessionStorage.getItem("did26-ctl");
+  if (first) { DIDLoader.show("Préparation de l'accueil", "sombre"); sessionStorage.setItem("did26-ctl", "1"); }
+
+  const ICON = {
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    deja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 7v6M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>',
+    non: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 7l10 10M17 7 7 17"/></svg>',
+  };
+
+  /* Son et vibration : on entend le résultat sans regarder l'écran */
+  let ac = null;
+  function beep(kind){
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = kind === "ok" ? [880, 1320] : kind === "deja" ? [520, 520] : [220, 180];
+      notes.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.16;
+        o.frequency.value = f; o.type = kind === "ok" ? "sine" : "square";
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.15);
+      });
+    } catch (e) {}
+    if (navigator.vibrate) navigator.vibrate(kind === "ok" ? 60 : [120, 80, 120]);
+  }
+
+  /* Liste des invitations annulées : mise à jour à l'ouverture, puis toutes les 20 s quand il y a du réseau */
+  function syncLine(){
+    const at = Math.min(DID.annulees.syncedAt(), DID.cartes.syncedAt());
+    const jour = new Date(at).toDateString() === new Date().toDateString() ? "" : " le " + new Date(at).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+    $("#sync").textContent = at
+      ? "Liste mise à jour" + jour + " à " + DID.time(at) + "."
+      : "Connectez ce téléphone au réseau une fois avant l'accueil pour charger la liste des invités.";
+  }
+  async function syncNow(){
+    sansEssais();
+    await Promise.all([DID.annulees.sync(), pass ? DID.cartes.sync(pass) : null]);
+    syncLine(); tally();
+    if (!$("#sheet").hidden) renderList();
+  }
+  syncNow(); setInterval(() => { if (!document.hidden) syncNow(); }, 20000); addEventListener("online", syncNow);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncNow(); });
+
+  function tally(){
+    const c = counts();
+    $("#tally").textContent = c.known ? c.left : c.in;
+    $("#tallyLbl").textContent = c.known ? (c.left > 1 ? "restants" : "restant") : (c.in > 1 ? "entrés" : "entré");
+    $("#tallySub").hidden = !c.known; $("#tallySub").textContent = c.in + " sur " + c.total + (c.in > 1 ? " entrés" : " entré");
+    $("#bilan").hidden = !c.known;
+    $("#bTotal").textContent = c.total; $("#bIn").textContent = c.in; $("#bLeft").textContent = c.left;
+  }
+  function screen(name){ ["gate", "lock", "ready", "scanUI"].forEach((id) => ($("#" + id).hidden = id !== name)); }
+  function show(){
+    if (!DID.team.activated()) return screen("gate");
+    if (!unlocked) { screen("lock"); tickWait(); setTimeout(() => $("#pass").focus(), 50); return; }
+    if (!DIDScan.available()) $("#readyText").textContent = "Ce navigateur n'a pas accès à la caméra. Ouvrez cette page dans Safari ou Chrome.";
+    screen("ready"); tally();
+  }
+
+  /* ── Activation ── */
+  function activateFrom(text){
+    if (!DID.team.activate(text)) return false;
+    stopCam(); show(); return true;
+  }
+  if (/#A1\./.test(location.hash)) { DID.team.activate(location.hash); history.replaceState(null, "", location.pathname); }
+  addEventListener("hashchange", () => { if (/#A1\./.test(location.hash) && DID.team.activate(location.hash)) { history.replaceState(null, "", location.pathname); show(); } });
+  $("#pasteAct").addEventListener("click", () => { $("#pasteForm").hidden = false; $("#gateBtns").hidden = true; $("#actLink").focus(); });
+  $("#pasteForm").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (!activateFrom($("#actLink").value)) $("#actErr").textContent = "Ce lien n'est pas un lien d'activation.";
+  });
+  $("#scanAct").addEventListener("click", () => { mode = "activation"; startCam(); });
+
+  /* ── Mot de passe ── */
+  let waitT = null;
+  function tickWait(){
+    clearInterval(waitT);
+    const upd = () => {
+      const s = DID.team.wait();
+      $("#lockBtn").disabled = s > 0;
+      if (s > 0) $("#passErr").textContent = `Trop d'essais. Réessayez dans ${s > 59 ? Math.ceil(s / 60) + " min" : s + " s"}.`;
+      else if (/Trop d'essais/.test($("#passErr").textContent)) $("#passErr").textContent = "";
+      if (!s) clearInterval(waitT);
+    };
+    upd(); waitT = setInterval(upd, 1000);
+  }
+  $("#lockForm").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const p = $("#pass").value;
+    if (!p) { $("#passErr").textContent = "Entrez le mot de passe."; return; }
+    if (DID.team.wait()) return tickWait();
+    DIDLoader.show("Vérification du mot de passe", "sombre");
+    try {
+      pass = await DID.cartes.pass(await DID.team.unlock(p));   // la clé déchiffrée n'est pas gardée ici
+      unlocked = true; syncNow(); $("#pass").value = ""; $("#passErr").textContent = "";
+      DIDLoader.text("Préparation de l'accueil");
+      show();
+      await DIDLoader.hide(1400);
+    } catch (e) {
+      await DIDLoader.hide(700);
+      const left = 5 - DID.team.tries();
+      $("#passErr").textContent = left > 0 ? `Mot de passe incorrect.${left <= 3 ? ` Encore ${left} essai${left > 1 ? "s" : ""} avant une pause.` : ""}` : "";
+      const f = $("#lock"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+      tickWait();
+    }
+  });
+  function lockNow(){ stopCam(); unlocked = false; pass = null; $("#sheet").hidden = true; show(); }
+  DID.autoLock(lockNow, 60);
+
+  /* ── Vérification d'un QR ── */
+  async function check(raw){
+    const inv = await DID.verify(raw);
+    let kind, state, who, detail;
+    if (!inv) {
+      kind = "non"; state = "Refusé"; who = "Carton non valide";
+      detail = DID.unpack(raw) ? "Ce QR code n'a pas été émis par Kër." : "Ce n'est pas un laissez-passer Dakar in December.";
+    } else if (DID.annulees.has(inv.id)) {
+      kind = "non"; state = "Refusé"; who = inv.name;
+      detail = "Cette invitation a été annulée par l'organisateur. Ne pas laisser passer.";
+    } else if (used[inv.id]) {
+      kind = "deja"; state = "Déjà entré"; who = inv.name;
+      detail = "Ce laissez-passer a déjà servi à " + DID.time(used[inv.id].t) + ". Ne pas laisser passer.";
+    } else {
+      used[inv.id] = { name: inv.name, t: Date.now() };
+      DID.store.set(USED, used); tally();
+      kind = "ok"; state = "Bienvenue"; who = inv.name;
+      detail = "Entrée n° " + Object.keys(used).length + " à " + DID.time(Date.now());
+    }
+    showResult(kind, state, who, detail);
+    return kind;
+  }
+  function showResult(kind, state, who, detail){
+    busy = true;
+    const r = $("#result");
+    r.className = "screen result " + kind;
+    $("#rIco").innerHTML = ICON[kind]; $("#rState").textContent = state; $("#rWho").textContent = who; $("#rDetail").textContent = detail;
+    const c = counts(), left = $("#rLeft");
+    left.hidden = !c.known || kind === "non";
+    left.textContent = c.left > 1 ? "Il reste " + c.left + " invités à venir" : c.left ? "Il reste 1 invité à venir" : "Tous les invités sont entrés";
+    r.hidden = false; beep(kind);
+    clearTimeout(timer);
+    const t = $("#rTimer"); t.hidden = kind !== "ok";
+    if (kind === "ok") { t.style.animation = "none"; void t.offsetWidth; t.style.animation = ""; timer = setTimeout(next, 2600); }
+  }
+  function next(){ clearTimeout(timer); $("#result").hidden = true; setTimeout(() => (busy = false), 400); }
+  $("#next").addEventListener("click", next);
+
+  /* ── Caméra (iPhone et Android) ── */
+  async function startCam(){
+    try {
+      cam = await DIDScan.start($("#video"), async (raw) => {
+        if (mode === "activation") { if (/A1\./.test(raw)) { mode = "invites"; activateFrom(raw); } return; }
+        if (busy) return;
+        // Le même code reste devant la caméra : on ne le relit pas pendant 4 s.
+        if (raw === lastRaw && Date.now() - lastAt < 4000) return;
+        lastRaw = raw; lastAt = Date.now();
+        await check(raw);
+      });
+    } catch (e) {
+      mode = "invites";
+      $("#readyText").textContent = "La caméra est bloquée. Autorisez-la pour ce site dans les réglages, puis réessayez.";
+      show(); return;
+    }
+    $("#scanUI").classList.toggle("act", mode === "activation");
+    $(".cam-hint").textContent = mode === "activation" ? "Visez le code d'activation" : "Visez le QR code du laissez-passer";
+    screen("scanUI");
+    try { await navigator.wakeLock?.request("screen"); } catch (e) {}
+    $("#torch").hidden = !cam.hasTorch;
+  }
+  function stopCam(){ cam?.stop(); cam = null; $("#torch").setAttribute("aria-pressed", "false"); }
+
+  $("#start").addEventListener("click", () => { mode = "invites"; startCam(); });
+  $("#stop").addEventListener("click", () => { stopCam(); mode = "invites"; show(); });
+  $("#torch").addEventListener("click", async () => {
+    const on = $("#torch").getAttribute("aria-pressed") !== "true";
+    try { await cam.torch(on); $("#torch").setAttribute("aria-pressed", on); } catch (e) {}
+  });
+
+  /* ── Liste : restants, entrés, toutes les cartes envoyées ── */
+  let vue = "reste";
+  const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  function renderList(){
+    const q = norm($("#q").value || "").trim(), c = counts();
+    const lbl = { reste: "Restants " + c.left, in: "Entrés " + c.in, tout: "Toutes " + c.total };
+    document.querySelectorAll("#tabs button").forEach((b) => { b.textContent = lbl[b.dataset.v]; b.setAttribute("aria-pressed", b.dataset.v === vue); });
+    const rows = guests().filter((e) => (vue === "tout" || (vue === "in") === !!e.t) && (!q || norm(e.name).includes(q)))
+      .sort(vue === "in" ? (a, b) => b.t - a.t : (a, b) => a.name.localeCompare(b.name, "fr"));
+    const ul = $("#entries"); ul.textContent = "";
+    if (!rows.length) {
+      const li = document.createElement("li"); li.className = "empty";
+      li.textContent = q ? "Aucun nom ne correspond."
+        : vue === "in" ? "Aucune entrée pour l'instant. Les invités scannés apparaîtront ici."
+        : !c.known ? "Liste pas encore chargée. Connectez ce téléphone au réseau."
+        : c.total ? "Tous les invités sont entrés."
+        : "Aucune carte reçue. Ouvrez l'appli d'envoi avec du réseau pour transmettre les cartes.";
+      ul.appendChild(li); return;
+    }
+    rows.forEach((e) => {
+      const li = document.createElement("li"); li.innerHTML = '<span class="n"></span><span class="h"></span>';
+      li.children[0].textContent = e.name; li.children[1].textContent = e.t ? DID.time(e.t) : "à venir"; li.children[1].classList.toggle("att", !e.t);
+      ul.appendChild(li);
+    });
+  }
+  $("#tabs").addEventListener("click", (ev) => { const b = ev.target.closest("button"); if (b) { vue = b.dataset.v; renderList(); $("#entries").scrollTop = 0; } });
+  const openList = () => { renderList(); $("#sheet").hidden = false; syncNow(); };
+  $("#openList").addEventListener("click", openList);
+  $("#openList2").addEventListener("click", openList);
+  $("#closeList").addEventListener("click", () => ($("#sheet").hidden = true));
+  $("#q").addEventListener("input", renderList);
+  $("#export").addEventListener("click", () => {
+    const rows = [["nom", "statut", "heure"], ...guests().sort((a, b) => a.name.localeCompare(b.name, "fr")).map((e) => [e.name, e.t ? "entré" : "à venir", e.t ? new Date(e.t).toLocaleString("fr-FR") : ""])];
+    DID.download("invites-dakar-in-december.csv", "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n"), "text/csv");
+  });
+  $("#lockAgain").addEventListener("click", lockNow);
+
+  // Pour les essais sans caméra : didCheck("D2.…") simule un scan.
+  window.didCheck = (raw) => (unlocked ? check(raw) : null);
+  show();
+  if (first) { try { await document.fonts.ready; } catch (e) {} await DIDLoader.hide(1700); }
+})();
+</script>
+
+</body>
+</html>

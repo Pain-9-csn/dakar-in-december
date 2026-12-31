@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#5e0f14">
+<title>Panneau du vote | Dakar in December</title>
+<link rel="icon" href="/assets/icone.png"><link rel="apple-touch-icon" href="/assets/icone.png">
+<link rel="stylesheet" href="/assets/base.css?v=__V__"><link rel="stylesheet" href="/assets/panneau.css?v=__V__">
+</head>
+<body>
+<form id="porte" hidden><img src="/assets/ker.webp" alt="KËR"><h1>Panneau du vote</h1><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required><button class="or">Entrer</button><p class="err" id="porte-err" role="alert"></p></form>
+
+<div id="app" hidden>
+  <header><div class="tete"><p id="h-phase"></p><p id="h-gros"></p><p id="h-temps"></p><p id="h-essai" hidden>Version de test : un appareil peut voter plusieurs fois</p></div><div class="compte"><b id="h-n">0</b><span id="h-mot">votants</span></div></header>
+  <nav role="tablist" aria-label="Panneau"><button role="tab" id="t-soiree" aria-controls="p-soiree" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>Soirée</button><button role="tab" id="t-cartes" aria-controls="p-cartes" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l9-3 4 13-9 3zM16 6l4 1-2 10"/></svg>Candidats</button><button role="tab" id="t-resultats" aria-controls="p-resultats" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>Résultats</button><button role="tab" id="t-annonces" aria-controls="p-annonces" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l8 4V6L8 10zM19.500 9.500a4 4 0 0 1 0 5"/></svg>Annonces</button></nav>
+
+  <main>
+  <section id="p-soiree" role="tabpanel" aria-labelledby="t-soiree">
+    <div class="bloc" id="b-simu" hidden><h2>Simuler la soirée</h2><p>Chaque bouton joue un moment du gala sur tous les écrans. Rien ici ne touche à la vraie version.</p>
+      <div class="simu"><button data-simu="ouverture"><b>L'ouverture</b><span>20 secondes de compte à rebours, le rideau, puis tout défile</span></button><button data-simu="votes"><b>Les votes tombent</b><span>24 enveloppes d'essai dans l'urne</span></button><button data-simu="fin"><b>La dernière minute</b><span>60 secondes, puis le vote se ferme</span></button><button data-simu="gagnants"><b>Le Roi et la Reine</b><span>Rideau, suspense et les deux cartes</span></button></div>
+      <div class="ligne"><button data-simu="debut">Revenir au titre</button><button class="lien-b" data-simu="personnages">Remettre les personnages d'essai</button></div></div>
+    <div class="bloc" id="b-cartes"><h2>Les dix cartes</h2><p id="k-dit"></p><div class="avance"><p>Reines<b id="k-reine"></b></p><p>Rois<b id="k-roi"></b></p></div><div class="ligne"><button class="or" id="k-aller">Ajouter les photos</button></div></div>
+    <div class="bloc" id="b-qr"><h2>Le QR code de la salle</h2><p id="g-dit"></p><div id="g-code" hidden></div><div class="ligne"><button class="or" id="g-faire">Générer le QR code</button><button id="g-montrer" hidden>Afficher sur les écrans</button></div></div>
+    <div class="bloc"><h2>Le vote</h2><p id="v-dit"></p>
+      <div class="ligne" id="v-ouvrir"><label for="v-min">Durée</label><select id="v-min"><option value="20">20 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">1 h</option><option value="90">1 h 30</option><option value="120">2 h</option></select><button class="or" id="b-ouvrir">Ouvrir le vote maintenant</button></div>
+      <div class="ligne" id="v-cours"><button data-plus="5">Ajouter 5 min</button><button data-plus="15">Ajouter 15 min</button><button class="grave" id="b-fermer">Fermer le vote</button></div>
+      <details id="v-prog"><summary>Programmer les heures</summary><form id="f-prog"><div><label for="d-debut">Ouverture</label><input type="datetime-local" id="d-debut" required></div><div><label for="d-fin">Fermeture</label><input type="datetime-local" id="d-fin" required></div><button>Enregistrer les heures</button></form></details>
+    </div>
+    <div class="bloc" id="b-ecrans"><h2>Les écrans de la salle</h2>
+      <div id="e-liste" role="group" aria-label="Écran à commander" hidden></div>
+      <p class="direct" id="e-la"><b></b><span></span></p>
+      <div class="ligne" id="e-un" hidden><button id="e-reperer">Montrer son numéro</button><button id="e-suivre">Comme les autres</button><button class="lien-b" id="e-oublier">Retirer l'écran</button></div>
+      <div class="telecommande" role="group" aria-label="Image à l'écran"><button data-vue="auto" class="large">Tout en alternance</button><button data-vue="duo" class="large">Chrono, bienvenue et titre</button><button data-vue="bienvenue">Bienvenue</button><button data-vue="accueil">Titre du gala</button><button data-vue="attente">Compte à rebours</button><button data-vue="reines">Les Reines</button><button data-vue="rois">Les Rois</button><button data-vue="portraits">Affiches</button><button data-vue="qr">QR code</button><button data-vue="direct">Vote en direct</button><button data-vue="fin" class="large">Dernières minutes</button><button id="e-rideau" class="large" aria-pressed="false">Fermer le rideau</button></div>
+      <div class="ligne reglage"><label for="e-qui">Seul à l'affiche</label><select id="e-qui"></select></div>
+      <div class="ligne"><label for="e-qr">QR code</label><select id="e-qr"><option value="15">15 s</option><option value="25">25 s</option><option value="40">40 s</option><option value="60">60 s</option></select><label for="e-cartes">Candidats</label><select id="e-cartes"><option value="12">12 s</option><option value="16">16 s</option><option value="25">25 s</option><option value="40">40 s</option></select></div>
+      <form class="ligne" id="f-code"><label for="e-code">Code affiché sur l'écran</label><input id="e-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><button>Autoriser</button></form>
+      <p class="aide"><span id="e-n"></span> Ouvre <a href="/ecran" target="_blank" rel="noopener">la page écran</a> sur chaque télé.</p>
+    </div>
+    <div class="bloc" id="b-fonds"><h2>Le fond des écrans</h2><div class="cibles" role="group" aria-label="Écran à régler" hidden></div>
+      <div class="alterne" id="f-alterne" role="group" aria-label="Alternance des fonds"><button type="button" data-ronde="un">Un seul fond</button><button type="button" data-ronde="deux">Deux en alternance</button><button type="button" data-ronde="tous">Tous en alternance</button></div><p class="aide" id="f-aide" hidden></p>
+      <div class="fonds" id="f-liste" role="group" aria-label="Fond affiché"></div>
+      <div class="ligne"><button id="f-ajouter">Ajouter une image</button><button class="lien-b" id="f-retirer" hidden>Retirer cette image</button></div><input type="file" id="f-fichier" accept="image/*" hidden>
+      <div id="f-ombre" hidden><label for="f-voile">Assombrir l'image <output id="f-dit" for="f-voile"></output></label><input type="range" id="f-voile" min="0" max="85" step="5"></div>
+      <div class="ligne reglage"><label for="f-fondu">Vitesse des fondus</label><select id="f-fondu"><option value="1.5">Rapide</option><option value="3">Douce</option><option value="5">Lente</option></select></div>
+    </div>
+    <div class="bloc"><h2>Régler la télé</h2><div class="cibles" role="group" aria-label="Écran à régler" hidden></div><p>Affiche la mire. Si un coin doré est coupé, réduis l'image jusqu'à le voir en entier.</p>
+      <div class="ligne reglage"><label for="f-marge">Taille de l'image</label><select id="f-marge"><option value="0">100 %</option><option value="2">96 %</option><option value="3">94 %</option><option value="5">90 %</option></select><button data-vue="mire">Afficher la mire</button></div>
+    </div>
+    <div class="bloc"><h2>Les gagnants</h2><p id="r-court"></p><div class="ligne"><button id="r-aller">Voir et révéler les gagnants</button></div></div>
+    <div class="bloc"><h2>Les liens</h2><div class="ligne"><p class="lien-q">Pour les stories<output id="l-lien"></output></p><button id="b-lien">Copier</button></div><div class="ligne"><p class="lien-q">Pour suivre les tendances, même mot de passe<output id="l-lecteur"></output></p><button id="b-lecteur">Copier</button></div></div>
+    <p class="fin"><button class="lien-b" id="b-sortir">Se déconnecter</button></p>
+  </section>
+
+  <section id="p-cartes" role="tabpanel" aria-labelledby="t-cartes" hidden>
+    <p class="aide">Touche une carte pour mettre la photo et le prénom. Tu peux choisir plusieurs photos d'un coup. Une photo en pied, debout et verticale, garde toute la tenue visible.</p>
+    <div class="groupe"><h2>Reines</h2><button data-plusieurs="reine">Ajouter des photos</button></div><div class="cartes" data-cat="reine"></div>
+    <div class="groupe"><h2>Rois</h2><button data-plusieurs="roi">Ajouter des photos</button></div><div class="cartes" data-cat="roi"></div>
+  </section>
+
+  <section id="p-resultats" role="tabpanel" aria-labelledby="t-resultats" hidden>
+    <dl class="chiffres"><div><dt>Votants</dt><dd id="n-tous"></dd></div><div><dt>Dans la salle</dt><dd id="n-salle"></dd></div><div><dt>Sur internet</dt><dd id="n-net"></dd></div><div><dt>Votes scellés</dt><dd id="n-scelles"></dd></div></dl>
+    <div class="bloc large" id="b-gagnants"><div class="groupe"><h2 id="g-titre">Les gagnants</h2><button id="b-voir" aria-pressed="false">Afficher</button></div>
+      <div id="s-voile">Caché. Touche Afficher quand personne ne regarde ton écran.</div>
+      <div id="g-duo" hidden></div>
+      <p id="r-dit"></p>
+      <div class="ligne"><label for="r-suspens">Suspense avant</label><select id="r-suspens"><option value="10">10 secondes</option><option value="5">5 secondes</option><option value="0">Sans</option></select><button class="or" data-etape="1">Révéler le Roi à l'écran</button><button class="or" data-etape="2">Révéler la Reine à l'écran</button><button class="or" id="r-prevenir">Prévenir les votants</button><button data-etape="0" class="lien-b">Recacher</button></div></div>
+    <div class="bloc large" id="b-detail"><h2>Le classement complet</h2><p class="aide" id="s-dit"></p><div id="s-liste" hidden></div></div>
+    <div class="bloc"><h2>Nouveaux votants par minute</h2><div id="s-rythme"></div></div>
+    <div class="bloc" id="s-alertes"><h2>Votes suspects</h2><div id="s-al"></div></div>
+    <div class="bloc"><h2>Le calcul</h2><form class="ligne" id="f-calcul"><label for="c-mode">Méthode</label><select id="c-mode"><option value="poids">Salle et internet pondérés</option><option value="simple">Une voix égale une voix</option></select><label for="c-salle">Part de la salle</label><input id="c-salle" type="number" min="0" max="100" inputmode="numeric"><button>Enregistrer</button></form><p class="aide" id="c-dit"></p></div>
+    <div class="bloc"><h2>Contrôle</h2><div class="ligne"><button id="b-verif">Vérifier le journal</button><output id="o-verif"></output></div>
+      <details><summary>Vider l'urne après les essais</summary><form class="ligne" id="f-vider"><label for="x-mot">Écris EFFACER</label><input id="x-mot" autocomplete="off" required><label class="case"><input type="checkbox" id="x-cartes"> Retirer aussi les dix candidats</label><button class="grave">Vider l'urne</button></form><p class="aide">Les votes d'essai sont archivés. Un nouveau QR code sera à générer.</p></details></div>
+  </section>
+
+  <section id="p-annonces" role="tabpanel" aria-labelledby="t-annonces" hidden>
+    <div class="bloc"><h2>Annoncer les gagnants</h2><p id="a-dit"></p>
+      <div class="apercu" aria-label="Aperçu de la notification"><img src="/assets/icone.png" alt="" width="44" height="44"><div><b>La Reine et le Roi du bal</b><p id="a-apercu"></p></div></div>
+      <div class="ligne"><button class="or" id="a-resultat">Envoyer les gagnants</button></div></div>
+    <div class="bloc"><h2>Envoyer un petit message</h2>
+      <form id="f-message"><label for="a-texte">Message aux votants</label><textarea id="a-texte" maxlength="140" rows="3" required></textarea><p class="aide"><span id="a-reste">140</span> caractères restants</p>
+      <div class="ligne modeles"><button type="button" data-modele="Le résultat arrive dans dix minutes. Restez avec nous.">Résultat dans dix minutes</button><button type="button" data-modele="Merci d'avoir voté. Rendez-vous ce soir pour le couronnement.">Merci d'avoir voté</button></div>
+      <div class="ligne"><button class="or">Envoyer le message</button></div></form></div>
+    <div class="bloc"><h2>Qui les reçoit</h2><p id="a-n"></p><p class="aide">Sur Android et ordinateur, une notification arrive même si la page est fermée. Sur iPhone et dans le navigateur d'Instagram, le message s'affiche seulement si la page du vote est ouverte.</p></div>
+    <div class="bloc"><h2>Déjà envoyés</h2><div id="a-liste"></div></div>
+  </section>
+  </main>
+</div>
+
+<dialog id="atelier" aria-labelledby="at-titre"><form method="dialog" id="at-form" novalidate>
+  <h2 id="at-titre"></h2>
+  <div class="prises" id="at-prises" role="group" aria-label="Photo"><button type="button" data-prise="large" aria-pressed="true">Prise large</button><button type="button" data-prise="serree" aria-pressed="false">Prise serrée</button></div><p class="aide" id="at-aide"></p>
+  <div id="at-cadre"><canvas id="at-toile" width="900" height="1260"></canvas><div class="grille" aria-hidden="true"></div><button type="button" id="at-choisir">Choisir une photo</button></div>
+  <label for="at-zoom" id="at-zl">Zoom</label><input type="range" id="at-zoom" min="1" max="3.5" step=".01" value="1">
+  <label class="case"><input type="checkbox" id="at-lum" checked> Harmoniser la lumière</label>
+  <label for="at-nom">Prénom</label><input id="at-nom" maxlength="28" autocomplete="off" required>
+  <p class="err" id="at-err" role="alert"></p>
+  <div class="ligne"><button type="button" id="at-retirer" class="lien-b">Vider la carte</button><button type="button" id="at-annuler">Annuler</button><button class="or" id="at-ok">Enregistrer</button></div>
+</form></dialog>
+<dialog id="sur"><form method="dialog"><h2 id="sur-t"></h2><p id="sur-p"></p><div class="ligne"><button value="non">Annuler</button><button value="oui" class="or" id="sur-ok"></button></div></form></dialog>
+<input type="file" id="fichiers" accept="image/*" hidden>
+<p id="mot" role="status" hidden></p>
+<script src="/assets/qr.js?v=__V__"></script><script src="/assets/commun.js?v=__V__"></script><script src="/assets/regie.js?v=__V__"></script><script src="/assets/tendances.js?v=__V__"></script><script src="/assets/panneau.js?v=__V__"></script>
+</body>
+</html>
